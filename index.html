@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="《天工开物》机器人议题演变信息可视化，支持点击展开四个阶段的分析解读。"
+    />
+    <title>天工开物｜机器人议题演变</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <div class="stage-shell" id="stageShell">
+        <section
+          class="stage"
+          id="stage"
+          aria-label="《天工开物》机器人议题从2015年至2026年的信息可视化时间线"
+        >
+          <img
+            class="artwork"
+            src="assets/figma-base.png"
+            alt="《天工开物》八期机器人主题节目时间线，包含参与主体、议题构成、场景与技术关键词"
+            draggable="false"
+          />
+
+          <div class="pixel-title-fx" aria-hidden="true">
+            <div class="pixel-particles" id="titleParticles"></div>
+          </div>
+
+          <div class="robot-glitch-layer" aria-hidden="true">
+            <span class="robot-glitch robot-glitch--1">
+              <img class="robot-glitch__piece robot-glitch__piece--offset" src="assets/robot-glitch-1.png" alt="" draggable="false" />
+              <img class="robot-glitch__piece robot-glitch__piece--flash" src="assets/robot-glitch-1.png" alt="" draggable="false" />
+            </span>
+            <span class="robot-glitch robot-glitch--2">
+              <img class="robot-glitch__piece robot-glitch__piece--offset" src="assets/robot-glitch-2.png" alt="" draggable="false" />
+              <img class="robot-glitch__piece robot-glitch__piece--flash" src="assets/robot-glitch-2.png" alt="" draggable="false" />
+            </span>
+            <span class="robot-glitch robot-glitch--3">
+              <img class="robot-glitch__piece robot-glitch__piece--offset" src="assets/robot-glitch-3.png" alt="" draggable="false" />
+              <img class="robot-glitch__piece robot-glitch__piece--flash" src="assets/robot-glitch-3.png" alt="" draggable="false" />
+            </span>
+            <span class="robot-glitch robot-glitch--4">
+              <img class="robot-glitch__piece robot-glitch__piece--offset" src="assets/robot-glitch-4.png" alt="" draggable="false" />
+              <img class="robot-glitch__piece robot-glitch__piece--flash" src="assets/robot-glitch-4.png" alt="" draggable="false" />
+            </span>
+          </div>
+
+          <div class="interactive-visuals" aria-label="可逐扇形悬停的旭日图与可整体放大的关键词组合">
+            <div class="sunburst-layer" id="sunburstLayer"></div>
+
+            <div class="keyword-cluster" tabindex="0" role="img" aria-label="第一组关键词：智能化、制造生产、技术创新" style="--x:148px;--y:237px;--w:279px;--h:212px">
+              <img class="keyword-piece" src="assets/keyword-1-smart.png" alt="" draggable="false" style="--x:0px;--y:60px;--w:112px;--h:112px" />
+              <img class="keyword-piece" src="assets/keyword-1-production.png" alt="" draggable="false" style="--x:98px;--y:43px;--w:169px;--h:169px" />
+              <img class="keyword-piece" src="assets/keyword-1-innovation.png" alt="" draggable="false" style="--x:208px;--y:0px;--w:71px;--h:71px" />
+            </div>
+
+            <div class="keyword-cluster" tabindex="0" role="img" aria-label="第二组关键词：制造、拟人化与人机关系、人工智能技术能力" style="--x:577px;--y:780px;--w:244px;--h:238px">
+              <img class="keyword-piece" src="assets/keyword-2-manufacturing.png" alt="" draggable="false" style="--x:0px;--y:102px;--w:66px;--h:66px" />
+              <img class="keyword-piece" src="assets/keyword-2-human.png" alt="" draggable="false" style="--x:37px;--y:42px;--w:196px;--h:196px" />
+              <img class="keyword-piece" src="assets/keyword-2-ai.png" alt="" draggable="false" style="--x:153px;--y:0px;--w:91px;--h:91px" />
+            </div>
+
+            <div class="keyword-cluster" tabindex="0" role="img" aria-label="第三组关键词：制造生产、人工智能大模型、家庭拟人化" style="--x:1077px;--y:220px;--w:261px;--h:209px">
+              <img class="keyword-piece" src="assets/keyword-3-production.png" alt="" draggable="false" style="--x:0px;--y:0px;--w:181px;--h:181px" />
+              <img class="keyword-piece" src="assets/keyword-3-ai.png" alt="" draggable="false" style="--x:161px;--y:8px;--w:95px;--h:95px" />
+              <img class="keyword-piece" src="assets/keyword-3-home.png" alt="" draggable="false" style="--x:149px;--y:97px;--w:112px;--h:112px" />
+            </div>
+
+            <div class="keyword-cluster" tabindex="0" role="img" aria-label="第四组关键词：家庭、技术、制造、人工智能大模型" style="--x:1500px;--y:764px;--w:308px;--h:234px">
+              <img class="keyword-piece" src="assets/keyword-4-home.png" alt="" draggable="false" style="--x:0px;--y:19px;--w:67px;--h:67px" />
+              <img class="keyword-piece" src="assets/keyword-4-tech.png" alt="" draggable="false" style="--x:3px;--y:86px;--w:95px;--h:95px" />
+              <img class="keyword-piece" src="assets/keyword-4-manufacturing.png" alt="" draggable="false" style="--x:58px;--y:0px;--w:181px;--h:181px" />
+              <img class="keyword-piece" src="assets/keyword-4-ai.png" alt="" draggable="false" style="--x:179px;--y:105px;--w:129px;--h:129px" />
+            </div>
+          </div>
+
+          <div class="bar-animation-layer" id="barAnimationLayer" aria-hidden="true"></div>
+
+          <section
+            class="insight"
+            data-insight="1"
+            style="--tx:400px;--ty:784px;--px:300px;--py:828px;--pw:180px;--ph:130px"
+          >
+            <button class="insight-trigger" type="button" aria-expanded="false" aria-controls="insight-1">
+              <span class="trigger-label">展开解读</span>
+            </button>
+            <article class="insight-content" id="insight-1" aria-hidden="true">
+              <div class="insight-icons" aria-hidden="true">
+                <svg><use href="#icon-case" /></svg>
+                <svg><use href="#icon-hand" /></svg>
+                <svg><use href="#icon-lab" /></svg>
+                <svg><use href="#icon-factory" /></svg>
+              </div>
+              <button class="insight-close" type="button" aria-label="收起第一阶段解读">×</button>
+              <p>
+                两期节目处于机器人议题的<strong>产业启蒙与技术认知阶段</strong>。整体来看，机器人仍处于“技术探索”阶段。
+              </p>
+            </article>
+          </section>
+
+          <section
+            class="insight"
+            data-insight="2"
+            style="--tx:551px;--ty:370px;--px:535px;--py:183px;--pw:180px;--ph:166px"
+          >
+            <button class="insight-trigger" type="button" aria-expanded="false" aria-controls="insight-2">
+              <span class="trigger-label">展开解读</span>
+            </button>
+            <article class="insight-content" id="insight-2" aria-hidden="true">
+              <div class="insight-icons" aria-hidden="true">
+                <svg><use href="#icon-factory" /></svg>
+                <svg><use href="#icon-lab" /></svg>
+                <svg><use href="#icon-home" /></svg>
+                <svg><use href="#icon-car" /></svg>
+              </div>
+              <button class="insight-close" type="button" aria-label="收起第二阶段解读">×</button>
+              <p>
+                两期节目处于机器人议题从<strong>“拟人化想象与伦理讨论”走向“技术成熟与产业落地探索”</strong>的转型阶段。机器人正从“被观看和讨论的类人技术展示”，转向“可训练、可落地、可评估的产业对象”。
+              </p>
+            </article>
+          </section>
+
+          <section
+            class="insight"
+            data-insight="3"
+            style="--tx:1333px;--ty:784px;--px:1252px;--py:819px;--pw:174px;--ph:140px"
+          >
+            <button class="insight-trigger" type="button" aria-expanded="false" aria-controls="insight-3">
+              <span class="trigger-label">展开解读</span>
+            </button>
+            <article class="insight-content" id="insight-3" aria-hidden="true">
+              <div class="insight-icons" aria-hidden="true">
+                <svg><use href="#icon-factory" /></svg>
+                <svg><use href="#icon-energy" /></svg>
+                <svg><use href="#icon-home" /></svg>
+                <svg><use href="#icon-car" /></svg>
+              </div>
+              <button class="insight-close" type="button" aria-label="收起第三阶段解读">×</button>
+              <p>
+                两期节目处于机器人议题的<strong>产业落地与验证阶段</strong>。机器人从“展示性技术”转向“可应用、可测试、可评估的产业对象”。
+              </p>
+            </article>
+          </section>
+
+          <section
+            class="insight"
+            data-insight="4"
+            style="--tx:1473px;--ty:370px;--px:1422px;--py:184px;--pw:176px;--ph:158px"
+          >
+            <button class="insight-trigger" type="button" aria-expanded="false" aria-controls="insight-4">
+              <span class="trigger-label">展开解读</span>
+            </button>
+            <article class="insight-content" id="insight-4" aria-hidden="true">
+              <div class="insight-icons" aria-hidden="true">
+                <svg><use href="#icon-factory" /></svg>
+                <svg><use href="#icon-brain" /></svg>
+                <svg><use href="#icon-lab" /></svg>
+                <svg><use href="#icon-screen" /></svg>
+              </div>
+              <button class="insight-close" type="button" aria-label="收起第四阶段解读">×</button>
+              <p>
+                两期节目聚焦人形机器人的<strong>产业深化与商业化落地</strong>，标志行业正从技术原型迈向规模化商用，攻坚产业深水区。
+              </p>
+            </article>
+          </section>
+          <div class="timeline-overlay" aria-hidden="true"></div>
+        </section>
+      </div>
+
+      <nav class="toolbar" aria-label="可视化浏览控制">
+        <button id="toggleAll" type="button" title="展开或收起所有阶段">全部展开</button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="zoomOut" class="icon-button" type="button" aria-label="缩小">−</button>
+        <button id="fitView" type="button" title="自动适合当前窗口">适合窗口</button>
+        <button id="zoomIn" class="icon-button" type="button" aria-label="放大">＋</button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="fullscreen" type="button">全屏</button>
+      </nav>
+
+      <p class="shortcut-hint">旭日图逐扇形放大 · 关键词整组放大 · 点击“展开解读”查看分析</p>
+      <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+    </main>
+
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-factory" viewBox="0 0 24 24">
+        <path d="M3 21V9l6 3V8l6 4V5h3v16M2 21h20M6 17h2m3 0h2m3 0h2" />
+      </symbol>
+      <symbol id="icon-lab" viewBox="0 0 24 24">
+        <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 14h8" />
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="m3 11 9-8 9 8v10H3V11Zm6 10v-6h6v6" />
+      </symbol>
+      <symbol id="icon-car" viewBox="0 0 24 24">
+        <path d="M5 17h14l2-5-2-5H5l-2 5 2 5Zm0 0v3m14-3v3M7 13h.01M17 13h.01" />
+      </symbol>
+      <symbol id="icon-case" viewBox="0 0 24 24">
+        <path d="M4 8h16v12H4V8Zm5 0V5h6v3m-3 4v4m-2-2h4" />
+      </symbol>
+      <symbol id="icon-hand" viewBox="0 0 24 24">
+        <path d="M3 15h4l3 3h6l5-5c-1-1-2-1-3 0l-2 2m-9 0 3-1 3 1c1 0 2-1 1-2l-4-2H7l-4 2v2Z" />
+      </symbol>
+      <symbol id="icon-energy" viewBox="0 0 24 24">
+        <path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z" />
+      </symbol>
+      <symbol id="icon-brain" viewBox="0 0 24 24">
+        <path d="M9 5a3 3 0 0 0-5 2 3 3 0 0 0 0 5 3 3 0 0 0 3 5h2m6-12a3 3 0 0 1 5 2 3 3 0 0 1 0 5 3 3 0 0 1-3 5h-2M9 3v18m6-18v18M9 8H7m8 4h3M9 16H6" />
+      </symbol>
+      <symbol id="icon-screen" viewBox="0 0 24 24">
+        <path d="M3 4h18v13H3V4Zm6 17h6m-3-4v4M7 8h4v5H7V8Zm7 1h4m-4 3h4" />
+      </symbol>
+    </svg>
+
+    <script src="script.js"></script>
+  </body>
+</html>
